@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vanilla Web App</title>
+    
+    <style>
+        /* CSS is kept native and standard. No preprocessors needed. */
+        :root {
+            --primary-color: #2563eb;
+            --hover-color: #1d4ed8;
+            --bg-color: #f3f4f6;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--hover-color);
+        }
+
+        #status-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-weight: 500;
+            display: none; /* Hidden by default until acted upon by JS */
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>Vanilla Environment Ready</h1>
+        <p>This is a complete, build-free setup. There are no imports, require statements, or bundlers acting behind the scenes.</p>
+        
+        <button id="action-btn">Test JavaScript</button>
+        
+        <div id="status-message"></div>
+    </main>
+
+    <script>
+        // Strict mode enabled, strictly standard browser APIs, NO import/export syntax.
+        'use strict';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cache DOM elements
+            const button = document.getElementById('action-btn');
+            const statusMessage = document.getElementById('status-message');
+            let clickCount = 0;
+
+            // Add interaction
+            button.addEventListener('click', function() {
+                clickCount++;
+                
+                // Update UI
+                statusMessage.style.display = 'block';
+                statusMessage.textContent = 'System check passed! Button clicked ' + clickCount + ' time(s).';
+                
+                // Optional: Add a brief visual feedback effect to the button
+                const originalText = button.textContent;
+                button.textContent = 'Clicked!';
+                setTimeout(function() {
+                    button.textContent = originalText;
+                }, 400);
+            });
+        });
+    </script>
+</body>
+</html>
